@@ -1,0 +1,4 @@
+com.enterprise.keycloak.federation.cache.LocalCacheProviderFactory
+com.enterprise.keycloak.federation.cache.RedisCacheProviderFactory
+com.enterprise.keycloak.federation.cache.InfinispanCacheProviderFactory
+com.enterprise.keycloak.federation.cache.MultiTierCacheProviderFactory

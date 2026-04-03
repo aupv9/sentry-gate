@@ -1,0 +1,3 @@
+com.enterprise.keycloak.federation.protocol.oidc.OIDCProtocolAdapterFactory
+com.enterprise.keycloak.federation.protocol.saml.SAMLProtocolAdapterFactory
+com.enterprise.keycloak.federation.protocol.ldap.LDAPProtocolAdapterFactory

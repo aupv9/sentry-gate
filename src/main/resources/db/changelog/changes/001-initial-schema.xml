@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.25.xsd">
+
+    <changeSet id="001-initial-schema" author="federation-hub">
+        <comment>Initial schema placeholder for federation hub tables</comment>
+        
+        <!-- This is a placeholder for the initial schema -->
+        <!-- Actual table creation will be implemented in task 2.1 -->
+        
+        <sql>
+            -- Placeholder for federation_idp_config table
+            -- Placeholder for federation_routing_rule table
+            -- Placeholder for federation_enrichment_config table
+            -- Placeholder for federation_audit_event table
+        </sql>
+        
+        <rollback>
+            -- Rollback will be implemented with actual tables
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,2 @@
+com.enterprise.keycloak.federation.audit.LoggingAuditStreamerProviderFactory
+com.enterprise.keycloak.federation.audit.KafkaAuditStreamerProviderFactory

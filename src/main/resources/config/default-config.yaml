@@ -1,0 +1,138 @@
+# Keycloak Multi-IdP Federation Hub - Default Configuration
+# This configuration file provides default settings for the federation hub
+
+federation:
+  # Enable/disable the federation hub
+  enabled: true
+  
+  # Default IdP fallback behavior
+  defaultIdp:
+    enabled: true
+    # Default IdP ID will be configured per realm
+    
+  # Routing configuration
+  routing:
+    # Enable rule-based routing
+    enabled: true
+    # Cache routing decisions (in seconds)
+    cacheTtl: 60
+    # Maximum rules to evaluate
+    maxRules: 100
+    
+  # Cache configuration
+  cache:
+    # Cache provider: local, redis, infinispan
+    provider: local
+    
+    # Local cache settings (Caffeine)
+    local:
+      maxSize: 1000
+      ttl: 60
+      
+    # Redis cache settings
+    redis:
+      enabled: false
+      host: localhost
+      port: 6379
+      ttl: 300
+      
+    # Infinispan cache settings
+    infinispan:
+      enabled: true
+      cacheName: federation-hub
+      ttl: 300
+      
+  # Claim enrichment configuration
+  enrichment:
+    enabled: true
+    # Default timeout for enrichment API calls (milliseconds)
+    defaultTimeout: 3000
+    # Maximum parallel enrichment calls
+    maxParallelCalls: 5
+    # Cache enrichment responses per session (seconds)
+    cacheTtl: 300
+    
+  # Circuit breaker configuration
+  circuitBreaker:
+    enabled: true
+    # Failure threshold before opening circuit
+    failureThreshold: 5
+    # Success threshold to close circuit from half-open
+    successThreshold: 2
+    # Timeout before attempting to close circuit (seconds)
+    timeout: 30
+    # Slow call threshold (seconds)
+    slowCallThreshold: 5
+    
+  # Audit and event streaming
+  audit:
+    enabled: true
+    # Buffer size for events before flushing
+    bufferSize: 1000
+    # Flush interval (milliseconds)
+    flushInterval: 5000
+    
+    # Kafka configuration
+    kafka:
+      enabled: false
+      bootstrapServers: localhost:9092
+      topic: keycloak-federation-events
+      async: true
+      
+    # Elasticsearch configuration
+    elasticsearch:
+      enabled: false
+      url: http://localhost:9200
+      index: keycloak-federation
+      
+  # Protocol adapter configuration
+  protocols:
+    oidc:
+      enabled: true
+      # PKCE support for mobile clients
+      pkceEnabled: true
+      # Connection timeout (milliseconds)
+      connectionTimeout: 5000
+      # Read timeout (milliseconds)
+      readTimeout: 10000
+      
+    saml:
+      enabled: true
+      # Signature validation
+      validateSignature: true
+      # Assertion encryption
+      requireEncryption: false
+      
+    ldap:
+      enabled: true
+      # Connection pool size
+      poolSize: 10
+      # Connection timeout (milliseconds)
+      connectionTimeout: 5000
+      # TLS/SSL enabled
+      tlsEnabled: true
+      
+  # Logging configuration
+  logging:
+    # JSON structured logging
+    jsonFormat: true
+    # Include MDC context
+    includeMdc: true
+    # Log level for federation components
+    level: INFO
+    
+  # Metrics configuration
+  metrics:
+    enabled: true
+    # Prometheus endpoint
+    prometheusEnabled: true
+    # Include JVM metrics
+    includeJvmMetrics: true
+    
+  # Database migration
+  liquibase:
+    enabled: true
+    # Run migrations on startup
+    runOnStartup: true
+    # Drop first (for development only)
+    dropFirst: false

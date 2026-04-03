@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.25.xsd">
+
+    <!-- Create federation_idp_config table -->
+    <changeSet id="001-create-federation-idp-config" author="federation-hub">
+        <createTable tableName="federation_idp_config">
+            <column name="id" type="VARCHAR(255)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="realm_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="display_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="protocol" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="config_json" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="mappers_json" type="TEXT"/>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Add indexes for federation_idp_config -->
+        <createIndex indexName="idx_federation_idp_realm_enabled" tableName="federation_idp_config">
+            <column name="realm_id"/>
+            <column name="enabled"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_idp_realm" tableName="federation_idp_config">
+            <column name="realm_id"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Create federation_routing_rule table -->
+    <changeSet id="002-create-federation-routing-rule" author="federation-hub">
+        <createTable tableName="federation_routing_rule">
+            <column name="id" type="VARCHAR(255)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="realm_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="priority" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="conditions_json" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="target_idp_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Add foreign key constraint -->
+        <addForeignKeyConstraint
+                baseTableName="federation_routing_rule"
+                baseColumnNames="target_idp_id"
+                constraintName="fk_routing_rule_idp"
+                referencedTableName="federation_idp_config"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <!-- Add indexes for federation_routing_rule -->
+        <createIndex indexName="idx_federation_rule_realm_priority" tableName="federation_routing_rule">
+            <column name="realm_id"/>
+            <column name="priority" descending="true"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_rule_realm_enabled" tableName="federation_routing_rule">
+            <column name="realm_id"/>
+            <column name="enabled"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Create federation_enrichment_config table -->
+    <changeSet id="003-create-federation-enrichment-config" author="federation-hub">
+        <createTable tableName="federation_enrichment_config">
+            <column name="id" type="VARCHAR(255)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="realm_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="url" type="VARCHAR(1024)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="method" type="VARCHAR(10)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="timeout_ms" type="INT" defaultValueNumeric="3000">
+                <constraints nullable="false"/>
+            </column>
+            <column name="headers_json" type="TEXT"/>
+            <column name="mapping_json" type="TEXT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="optional" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_at" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Add indexes for federation_enrichment_config -->
+        <createIndex indexName="idx_federation_enrichment_realm_enabled" tableName="federation_enrichment_config">
+            <column name="realm_id"/>
+            <column name="enabled"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_enrichment_realm" tableName="federation_enrichment_config">
+            <column name="realm_id"/>
+        </createIndex>
+    </changeSet>
+
+    <!-- Create federation_audit_event table (optional local storage) -->
+    <changeSet id="004-create-federation-audit-event" author="federation-hub">
+        <createTable tableName="federation_audit_event">
+            <column name="id" type="VARCHAR(255)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="event_type" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="realm_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="user_id" type="VARCHAR(255)"/>
+            <column name="client_id" type="VARCHAR(255)"/>
+            <column name="idp_id" type="VARCHAR(255)"/>
+            <column name="ip_address" type="VARCHAR(45)"/>
+            <column name="correlation_id" type="VARCHAR(255)"/>
+            <column name="details_json" type="TEXT"/>
+            <column name="timestamp" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Add indexes for federation_audit_event -->
+        <createIndex indexName="idx_federation_audit_realm_timestamp" tableName="federation_audit_event">
+            <column name="realm_id"/>
+            <column name="timestamp" descending="true"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_audit_event_type" tableName="federation_audit_event">
+            <column name="event_type"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_audit_correlation" tableName="federation_audit_event">
+            <column name="correlation_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_audit_user" tableName="federation_audit_event">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_federation_audit_idp" tableName="federation_audit_event">
+            <column name="idp_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

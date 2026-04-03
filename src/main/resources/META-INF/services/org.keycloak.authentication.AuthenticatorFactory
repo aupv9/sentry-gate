@@ -1,0 +1,3 @@
+# Federation Hub Authenticator Factory
+# This file registers the custom authenticator for intercepting authentication flows
+com.enterprise.keycloak.federation.router.FederationHubAuthenticatorFactory

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-add-callback-urls" author="federation-hub">
+        <comment>Add callback URL fields for B2B partner federation</comment>
+        
+        <!-- Add redirect_uri column for OIDC callback -->
+        <addColumn tableName="federation_idp_config">
+            <column name="redirect_uri" type="VARCHAR(1024)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        
+        <!-- Add acs_url column for SAML callback -->
+        <addColumn tableName="federation_idp_config">
+            <column name="acs_url" type="VARCHAR(1024)">
+                <constraints nullable="true"/>
+            </column>
+        </addColumn>
+        
+        <rollback>
+            <dropColumn tableName="federation_idp_config" columnName="redirect_uri"/>
+            <dropColumn tableName="federation_idp_config" columnName="acs_url"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
